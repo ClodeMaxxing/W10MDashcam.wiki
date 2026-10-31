@@ -68,8 +68,16 @@ It reloads itself after an app update; if it was opened before the update, reloa
 
 ### I forgot the login
 
-On the phone: *Network and login*, enter a user name and leave the password empty to reset to `admin` / `admin`. Or over
-USB on the PC: `tools\Set-Camera-Login.cmd`.
+On the phone: *Network and login*, enter a user name and a new password and tap **Save login** (an empty password resets
+it to `admin` / `admin`; it does not remove the login). The USB tools can't help here: since 0.7.7 they need the
+current login too (`tools\Set-Camera-Login.cmd` asks for it; `tools\set-camera-config.ps1` takes `-User` / `-Password`
+or the environment variables `W10M_USER` / `W10M_PASSWORD`).
+
+### The browser or a tool asks for a login over USB
+
+Expected since 0.7.7: `http://127.0.0.1:8020/...` needs the same login as Wi-Fi, because any program or web page on the
+PC the phone is plugged into can reach the USB port. Changes also need the header `X-Requested-With: W10MDashcam` and
+`127.0.0.1` or `localhost` as the address; the web page and the tools send both. See [[Settings Reference]].
 
 ### Format SD did not open the right settings page
 
@@ -86,6 +94,11 @@ phone is in Developer mode and the package version is newer than the installed o
 
 Rarely, Windows 10 Mobile loses an app's registration. Install the same package again through Device Portal
 ([[Installation]]): settings and recordings are kept.
+
+### It can't do something you expected
+
+Some things Windows 10 Mobile doesn't allow at all (recording in the background, starting at boot, reading the
+temperature): see [[Limitations]].
 
 ### Something else
 

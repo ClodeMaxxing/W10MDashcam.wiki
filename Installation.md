@@ -1,7 +1,7 @@
 # Installation
 
 > **Compatibility:** tested only on the **Lumia 950** with Windows 10 Mobile 1709, OS build **10.0.15254.603**
-> (*Settings > System > About*). Other phones may work but are untested; see [[Home]].
+> (*Settings > System > About*). Other phones are untested; see [[Home]].
 
 **No compiling and no extra downloads.** The release is a ready-built, signed package with the three Microsoft packages it needs already included, so you do not need Visual Studio, the Windows SDK or any other download.
 
@@ -22,14 +22,16 @@ Open the **[latest release](https://github.com/ClodeMaxxing/W10MDashcam/releases
 
 | File | What it is |
 |---|---|
-| `W10MDashcam_<version>_ARM.appx` | The app |
+| `W10MDashcam_<version>.0_ARM.appx` | The app (the package version has four parts, for example `0.7.7.0`) |
 | `Dependencies\Microsoft.NET.Native.Framework.1.7.appx` | Required: .NET Native framework 1.7 (ARM) |
 | `Dependencies\Microsoft.NET.Native.Runtime.1.7.appx` | Required: .NET Native runtime 1.7 (ARM) |
 | `Dependencies\Microsoft.VCLibs.ARM.14.00.appx` | Required: Visual C++ runtime 14.00 (ARM), for the native encoder sink |
-| `W10MDashcam_<version>_ARM.cer` | The test certificate the app is signed with |
-| `INSTALL.txt`, `SHA256SUMS.txt` | These steps, and checksums to verify the download |
+| `W10MDashcam_<version>.0_ARM.cer` | The test certificate the app is signed with |
+| `INSTALL.txt`, `README.md`, `CHANGELOG.md`, `LICENSE` | These steps, the overview, the release history and the licence |
 
-Optional: check the download. The release also lists `W10MDashcam_<version>_ARM.zip.sha256`; in PowerShell, `Get-FileHash W10MDashcam_<version>_ARM.zip` should show the same value. The zip's own `SHA256SUMS.txt` covers the files inside.
+Optional: check the download. Next to the zip, the release has `SHA256SUMS.txt`. In PowerShell,
+`Get-FileHash .\W10MDashcam_<version>_ARM.zip -Algorithm SHA256` (or `certutil -hashfile W10MDashcam_<version>_ARM.zip SHA256`
+in a command prompt) should show the same value as its line for the zip.
 
 ## 2. Prepare the phone
 
@@ -54,7 +56,7 @@ Optional: check the download. The release also lists `W10MDashcam_<version>_ARM.
 - **The app only records at first.** The web page, the log and stats pages and the live view are off. To watch and
   download recordings from another device, switch on **Web page** under *Network and login* on the phone.
 - **Change the login.** A fresh install uses `admin` / `admin` for the web page and live view, and shows a warning until
-  you change it: *Network and login* on the phone or on the web page.
+  you change it: *Network and login* on the phone or on the web page. The login is needed over the USB cable too.
 - **Choose where recordings go** under *Storage* (Automatic is the default: the SD card if there is one).
 - Give the phone a **fixed IP address** in your router (a DHCP reservation), so the web page is always at the same address.
 

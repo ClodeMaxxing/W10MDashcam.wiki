@@ -1,17 +1,64 @@
 # Settings Reference
 
-Every setting on the screens can also be sent as a form field:
+## Settings on the phone and the web page
 
-- **From the web page's address** (after signing in): `POST http://PHONE-IP:5001/camera/set` with the header
+The labels as the app shows them, the choices, and what a fresh install uses. *Phone only* means the web page doesn't
+show that setting (some can still be sent as a field, see below). Settings are kept across updates.
+
+| Section | On the phone | On the web page | Choices | Default |
+|---|---|---|---|---|
+| Recording | *Record when the app opens* | *Record when the app opens* | on / off | on |
+| Recording options | *Stop when the power is lost* | *Power lost: stop after ...* | After 30 s, 60 s, 2 min, 5 min; *Never (keep recording on battery)* | After 60 s |
+| Recording options | *New file every* | *New file every ... min* | 1, 3, 5, 10 min | 3 min |
+| Recording options | *Crash detection* | *Crash detection: ...* | Off; Low - big impacts only (2.5 g); Medium (1.6 g); High - also hard knocks (1 g) | Medium |
+| Recording options | *Save clip also keeps the next file* | same | on / off | on |
+| Recording options | *GPS speed and position* | *GPS* | on / off | on |
+| Recording options | *Speed in* | *Speed: ...* | Automatic (by region), km/h, mph | Automatic |
+| Recording options | *Time, speed and position in recordings* | same | on / off | on |
+| Storage | *Save recordings to* | *Save to: ...* | Automatic (SD card if present), Phone storage, SD card, Chosen folder (after *Choose folder...* on the phone) | Automatic |
+| Storage | *Space for loop recording* | *Loop space: ...* | Automatic (fits the storage), 4, 8, 16, 32, 64 GB, All free space (keep a reserve) | Automatic |
+| Storage | *Space for saved clips* | *Saved clips: ...* | Automatic (about a fifth of the storage), 2, 4, 8, 16, 32 GB, No limit | Automatic |
+| Storage | *Replace the oldest saved clips when full* | same | on / off | off |
+| Video | *Resolution* | (first list) | the camera's formats, for example 3840 x 2160 @ 30 fps | 3840 x 2160 @ 30 fps (1080p if there is no 4K) |
+| Video | *Bitrate* | *Bitrate: ...* | Auto, 1, 2, 3, 4, 6, 8, 12, 16, 20, 24 Mbps; 30, 40, 50, 60 with high bandwidth | 24 Mbps |
+| Video | *High bandwidth (over 24 Mbps)* | *High BW* | on / off | off |
+| Video | *Keyframe every* | phone only | 0.5, 1, 2, 3, 4 s | 2 s |
+| Video | *Microphone audio (AAC)* | phone only | on / off | off |
+| Camera | *Automatic focus, exposure and white balance* | same | on / off | on |
+| Camera | *Focus*, *Exposure*, *White balance* (each Auto / Manual with a slider) | same | Auto, or by hand (focus 0-100, white balance 2000-8000 K) | Auto |
+| Camera | *Flashlight* | *Flashlight* (On) | on / off, only while the camera runs | off |
+| Power | *Black screen while streaming* | a button: *Black out the phone screen* / *Phone screen is black - wake it* | on / off | on |
+| Power | *Power-saving camera features* | same | on / off; off shows *Stabilization off (fixed mount)* and *Hold focus once it has settled* | on (both) |
+| Network and login | *Web page (settings and recordings)* | phone only | on / off | off |
+| Network and login | *Log and stats pages* | same | on / off (needs the web page on) | off |
+| Network and login | *Live stream when the app opens* | phone only | on / off | off |
+| Network and login | *Allow RTP over UDP* | phone only | on / off | off |
+| Network and login | *Snapshots at /snapshot.jpg* | phone only | on / off | off |
+| Network and login | Login: *User name*, *New password*, **Save login** | *User name*, *New password*, *Repeat password*, **Change login** | an empty password resets to admin / admin | admin / admin |
+
+Buttons rather than settings: **Start/Stop recording**, **Start/Stop streaming** (web page: **Start/Stop live view**),
+**SAVE CLIP**, **Show camera picture (60 s)**, **Focus once and lock**, **Delete all...**, **Format SD...** (phone only).
+
+## Fields and endpoints
+
+Every setting on the screens can also be sent as a form field. Everything needs the login, over the USB cable too (any
+program or web page on the PC the phone is plugged into can reach the USB port), and *Web page* must be on.
+
+- **From the web page's address**: `POST http://PHONE-IP:5001/camera/set` with the header
   `X-Requested-With: W10MDashcam` (it stops other websites from changing settings through your browser).
-- **Over the USB cable** (no login): `POST http://127.0.0.1:8020/config`, or
-  `powershell -File tools\set-camera-config.ps1 -Body "field=value&field=value"`. `GET /config` lists the current values.
+- **Over the USB cable**: `POST http://127.0.0.1:8020/config` (only over USB) with the same header, or
+  `powershell -File tools\set-camera-config.ps1 -Body "field=value&field=value"`. The script takes `-User` and
+  `-Password`, or the environment variables `W10M_USER` / `W10M_PASSWORD`, and otherwise asks. `GET /config` lists the
+  current values.
 
 ```
 curl --digest -u admin:PASSWORD -H "X-Requested-With: W10MDashcam" -d "storage=auto&savedlimit=auto" http://PHONE-IP:5001/camera/set
 ```
 
-## Recording and storage
+Every change (POST) also needs the phone's address as `Host`: `127.0.0.1` or `localhost` over USB, an IP address over
+Wi-Fi (not a host name). curl and the tools send that by themselves when you use those addresses.
+
+### Recording and storage
 
 | Field | Values | Meaning |
 |---|---|---|
@@ -34,7 +81,7 @@ curl --digest -u admin:PASSWORD -H "X-Requested-With: W10MDashcam" -d "storage=a
 | `log` | `on` / `off` | The log and stats pages (the web page itself is switched on the phone) |
 | `testpowerloss` | `1` / `0` | Act as if the charger were unplugged (the countdown starts) / back to normal |
 
-## Video, camera and stream
+### Video, camera and stream
 
 Fields marked *USB only* are accepted over the cable (`/config`); on the phone they are switches in the app.
 
@@ -56,7 +103,7 @@ Fields marked *USB only* are accepted over the cable (`/config`); on the phone t
 | `udp`, `snapshot` | `on` / `off` - USB only |
 | `user`, `password` | Change the login (an empty password resets it to admin / admin) |
 
-## HTTP endpoints
+### HTTP endpoints
 
 | Endpoint | |
 |---|---|
@@ -73,9 +120,10 @@ Fields marked *USB only* are accepted over the cable (`/config`); on the phone t
 | `POST /recordings/delete` | `name=N&saved=0|1` |
 | `POST /recordings/deleteall` | `confirm=DELETE`, plus `saved=1` to include saved clips |
 
-POST requests need the login and the `X-Requested-With: W10MDashcam` header (not over USB).
+Every request needs the login. POST requests also need the `X-Requested-With: W10MDashcam` header and the phone's
+address as `Host`, over USB too.
 
-## Ports
+### Ports
 
 | Port | |
 |---|---|

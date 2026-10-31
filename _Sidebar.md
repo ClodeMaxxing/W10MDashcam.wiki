@@ -12,6 +12,7 @@
 - [[Live View]]
 
 **Help**
+- [[Limitations]]
 - [[Troubleshooting]]
 
 **Reference**

@@ -23,13 +23,17 @@ install** (and `Properties/AssemblyInfo.cs` to match), or the phone refuses the 
 | Script | Use |
 |---|---|
 | `tools\Install-Only.cmd` | Re-install the last build |
-| `tools\Get-Phone-Log.cmd` | Download the phone's log |
+| `tools\Get-Phone-Log.cmd` | Download the phone's log (over USB, then Wi-Fi) |
 | `tools\Set-Camera-Login.cmd`, `tools\set-camera-config.ps1` | Login and settings over USB |
+
+The phone needs the login over USB too (since 0.7.7), and *Web page* switched on. `tools\set-camera-config.ps1` and
+`tools\get-phone-log-usb.ps1` (used by the two `.cmd` files) take `-User` and `-Password`, or the environment variables
+`W10M_USER` / `W10M_PASSWORD`; otherwise they ask.
 | `tools\Test-RTSP.cmd`, `tools\test-rtsp.ps1` | Check the live view |
 | `tools\Soak-Monitor.ps1` | Long-run recorder: every status value every 30 s to `tools\soak\*.csv`, with an HTML report (graphs, memory trend, availability) |
 | `tools\Monitor-Portal.ps1` | Whole-phone CPU, GPU and battery from Device Portal (`-Pair PIN` first) |
 
-The build output lands in `out\W10MDashcam_<version>_ARM_Test\` (the package, its dependencies and the certificate).
+The build output lands in `out\W10MDashcam_<version>.0_ARM_Test\` (the package, its dependencies and the certificate).
 
 ## Code map
 

@@ -18,7 +18,7 @@
 2. **The screen goes black.** That is the power-saving black screen: the camera keeps recording. Tap it to see the
    status for 15 seconds.
 3. **Leave the app open.** Locking the phone, taking a call or switching apps makes Windows take the camera away;
-   recording continues when you come back to the app.
+   recording continues when you come back to the app (see [[Limitations]]).
 
 ## While driving
 

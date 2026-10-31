@@ -29,7 +29,7 @@ time, GPS speed and position, and lets you watch and download recordings from yo
 2. [[First Drive]]: mount it, open it, and what to expect.
 3. [[Recording]] and [[Storage and SD Cards]]: how files, saved clips and space work.
 4. [[Screens and Status]]: what everything on the phone and the web page means.
-5. [[Troubleshooting]] if something looks wrong.
+5. [[Troubleshooting]] if something looks wrong, and [[Limitations]] for what the app can't do.
 
 Reference: [[Web Page and Downloads]] · [[Live View]] · [[Settings Reference]] · [[Building from Source]]
 
@@ -39,7 +39,7 @@ Reference: [[Web Page and Downloads]] · [[Live View]] · [[Settings Reference]]
 |---|---|
 | **Tested on** | **Microsoft Lumia 950** only |
 | **Windows 10 Mobile** | Version 1709 (Fall Creators Update), OS build **10.0.15254.603** |
-| **Likely to work** | Lumia 950 XL (same camera and chipset family) - untested |
+| **Untested** | Lumia 950 XL (same camera and chipset family) |
 | **Unknown** | Other Windows 10 Mobile phones: the app needs a camera that records 4K or 1080p H.264, a G-sensor and GPS; it falls back where it can, but nothing else has been tried |
 | **Minimum OS** | Windows 10 build 14393 (the app's minimum); only 15254 has been tested |
 
@@ -54,6 +54,7 @@ Check your phone's build under *Settings > System > About* (OS build). Reports f
 
 ## Credits
 
-W10MDashcam is a fork of [W10MSecurityCam](https://github.com/ClodeMaxxing/W10MSecurityCam) (RTSP server, settings
-page, status, heat protection), which is a fork of LumiaCam (camera engine and low-latency encoder). MIT licence.
+W10MDashcam is a fork of [W10MSecurityCam](https://github.com/ClodeMaxxing/W10MSecurityCam) 1.1 (RTSP server,
+settings page, status, heat protection), which is a fork of [W10MWebCam](https://github.com/ClodeMaxxing/W10MWebCam)
+(formerly LumiaCam; camera engine and low-latency encoder). MIT licence.
 It is a hobby dashcam: do not rely on it alone as evidence, and check local rules on dashcams and recording sound.

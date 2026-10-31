@@ -2,7 +2,8 @@
 
 First switch on **Web page** under *Network and login* on the phone (it is off on a fresh install). Then any browser on
 the same Wi-Fi: **`http://PHONE-IP:5001/camera`** (the phone shows the address there). Sign in with the app's login (`admin` / `admin` until you change it). Over the USB cable on the PC the phone is
-plugged into: `http://127.0.0.1:8020/camera`, no login needed.
+plugged into: `http://127.0.0.1:8020/camera`, with the same login (any program or web page on that PC can reach the
+USB port, so it is not exempt).
 
 The page shows the same status and settings as the phone, updates every few seconds, and reloads itself when the app
 is updated. Folded sections are remembered in that browser.
@@ -50,4 +51,4 @@ With **Log and stats pages** on (phone, or *Network and login* on the web page):
 
 ## Using it from scripts
 
-Everything on the page is plain HTTP with Digest login; see [[Settings Reference]].
+Everything on the page is plain HTTP with Digest login, over Wi-Fi and USB; see [[Settings Reference]].

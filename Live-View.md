@@ -8,7 +8,7 @@ costs almost nothing extra.
 | Where | Address |
 |---|---|
 | Wi-Fi | `rtsp://USER:PASSWORD@PHONE-IP:8554/live` |
-| USB (on the PC the phone is plugged into) | `rtsp://127.0.0.1:8020/live` |
+| USB (on the PC the phone is plugged into) | `rtsp://USER:PASSWORD@127.0.0.1:8020/live` (the login is needed here too) |
 
 *Video > Stream addresses* on the web page shows them with your phone's address filled in.
 
