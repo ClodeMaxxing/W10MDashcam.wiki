@@ -1,5 +1,7 @@
 # Building from Source
 
+> **Just want to install the app?** You do not need this page: download the ready-built package from the [latest release](https://github.com/ClodeMaxxing/W10MDashcam/releases/latest) and follow [[Installation]].
+
 ## Setup (Windows PC)
 
 - **Visual Studio 2019** with *Universal Windows Platform development*, *C++ (v142) Universal Windows Platform tools*

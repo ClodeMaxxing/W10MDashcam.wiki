@@ -25,7 +25,7 @@ time, GPS speed and position, and lets you watch and download recordings from yo
 
 ## Start here
 
-1. [[Installation]]: put the app on the phone.
+1. [[Installation]]: put the app on the phone. Download the ready-built app from the [latest release](https://github.com/ClodeMaxxing/W10MDashcam/releases/latest); nothing to compile.
 2. [[First Drive]]: mount it, open it, and what to expect.
 3. [[Recording]] and [[Storage and SD Cards]]: how files, saved clips and space work.
 4. [[Screens and Status]]: what everything on the phone and the web page means.

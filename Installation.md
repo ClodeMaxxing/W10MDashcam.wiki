@@ -3,12 +3,22 @@
 > **Compatibility:** tested only on the **Lumia 950** with Windows 10 Mobile 1709, OS build **10.0.15254.603**
 > (*Settings > System > About*). Other phones may work but are untested; see [[Home]].
 
+**No compiling and no extra downloads.** The release is a ready-built, signed package with the three Microsoft packages it needs already included, so you do not need Visual Studio, the Windows SDK or any other download.
+
+**Quick version:**
+
+1. Download **`W10MDashcam_<version>_ARM.zip`** from the **[latest release](https://github.com/ClodeMaxxing/W10MDashcam/releases/latest)** and unzip it.
+2. Put the phone in Developer mode with Device Portal on (step 2 below).
+3. In Device Portal choose **Apps > Install app**, pick the `.appx` from the zip and add the three files from its `Dependencies` folder.
+
+The steps below explain each part.
+
 The app is not in a store: it is installed ("sideloaded") from a PC through the phone's **Device Portal**, a web page
 the phone serves in developer mode. You only need a browser on the PC.
 
 ## 1. Download
 
-From the project's **Releases** page, download `W10MDashcam_<version>_ARM.zip` and unzip it. It holds:
+Open the **[latest release](https://github.com/ClodeMaxxing/W10MDashcam/releases/latest)** (all versions are on the [Releases page](https://github.com/ClodeMaxxing/W10MDashcam/releases)). Under **Assets**, download `W10MDashcam_<version>_ARM.zip` (not *Source code*, which is for people building the app) and unzip it. It holds:
 
 | File | What it is |
 |---|---|
@@ -18,6 +28,8 @@ From the project's **Releases** page, download `W10MDashcam_<version>_ARM.zip` a
 | `Dependencies\Microsoft.VCLibs.ARM.14.00.appx` | Required: Visual C++ runtime 14.00 (ARM), for the native encoder sink |
 | `W10MDashcam_<version>_ARM.cer` | The test certificate the app is signed with |
 | `INSTALL.txt`, `SHA256SUMS.txt` | These steps, and checksums to verify the download |
+
+Optional: check the download. The release also lists `W10MDashcam_<version>_ARM.zip.sha256`; in PowerShell, `Get-FileHash W10MDashcam_<version>_ARM.zip` should show the same value. The zip's own `SHA256SUMS.txt` covers the files inside.
 
 ## 2. Prepare the phone
 
@@ -48,7 +60,7 @@ From the project's **Releases** page, download `W10MDashcam_<version>_ARM.zip` a
 
 ## Updating
 
-Install the newer package the same way. Settings, the login and recordings are kept. The web page reloads itself when it
+Download the newer release and install the newer package the same way. Settings, the login and recordings are kept. If Device Portal refuses with *same identity but different contents*, the version number is unchanged: uninstall the app first (this resets its settings; recordings on the SD card stay). The web page reloads itself when it
 notices the new version.
 
 ## Removing
