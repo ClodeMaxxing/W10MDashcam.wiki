@@ -1,0 +1,94 @@
+# Troubleshooting
+
+### A red "RECORDING IS NOT WORKING" banner appeared
+
+Recording stopped by itself because the storage needs you; the banner says why. Fix the cause, then tap **Resume
+recording** (or *Start recording*, or `resume=1`). The reasons and fixes are listed in
+[[Storage and SD Cards|Storage-and-SD-Cards#when-recording-stops-by-itself]].
+
+### "Frames dropped" warnings, or a choppy recording
+
+- Recording into a **Videos, Pictures or Music** folder: Windows' indexer reads every new file and slows the phone down.
+  Use *Automatic*, *Phone storage* or the SD card's `W10MDashcam` folder.
+- **Heat:** a hot phone slows down. Shade it, and check the TEMP and POWER tiles.
+- A slow or worn **SD card**: try another card (Class 10 / U1 or better, ideally high endurance).
+- Downloading big files over Wi-Fi while recording adds load; download after the drive.
+
+### The STORAGE tile says only a few minutes
+
+You are probably recording to the phone's internal storage (an amber notice says so) or the card is nearly full of
+other files. Insert or empty an SD card; Automatic uses it straight away. See [[Storage and SD Cards]].
+
+### The battery falls although the phone is plugged in
+
+4K recording draws several watts. A weak car adapter, a long thin cable or a PC USB port can't keep up: the POWER tile
+shows a minus sign. Use a stronger adapter (2 A or more), or lower the resolution or bitrate.
+
+### TEMP says Unstable / heat protection keeps switching on
+
+Windows pauses charging when the battery is hot, and the app takes that as heat. On a desk this usually means the power
+source is too weak: a PC USB port can't supply enough current, so the phone drains its battery while "charging" and
+heats up. Use a wall or car charger of 2 A or more. In the car, also keep the phone out of direct sun.
+
+### Recording stopped when I parked / didn't stop
+
+When the charger goes, an orange countdown shows and recording stops after 60 seconds (*Recording options > Stop when
+the power is lost* sets 30 s to 5 min, or *Never*). It starts again when the power returns. If your car keeps the USB
+socket powered with the engine off, the phone never sees the power go: stop recording yourself, or the car battery
+and the phone keep running. A charging pause because of heat does not count as a power loss.
+
+### SPEED shows N/A
+
+No GPS fix yet, or location is off. Check *Settings > Privacy > Location* (on, and allowed for W10MDashcam), then give it
+a minute outdoors with a view of the sky. The recordings carry the time even without a fix.
+
+### The captions don't show in my player
+
+The subtitle track is a standard MP4 text track: in VLC choose *Subtitle > Sub Track*. Or download **Captions** from the
+web page and keep the `.srt` next to the video with the same name. (Some tools, such as ffprobe, report the subtitle
+track with no duration: harmless.)
+
+### A saved clip shows "saving"
+
+Windows (usually the media indexer) still has the file open. It is protected and moves to Saved as soon as it is free.
+
+### Crash detection saved clips I didn't want / missed a knock
+
+Change the level under *Recording options > Crash detection*. The line below it shows the live reading and the last
+impact, so you can see what your mount and roads do. Taps on the screen within 2 seconds never count.
+
+### The web page doesn't open
+
+It is off on a fresh install: switch on **Web page** under *Network and login* on the phone. The phone and the browser
+must be on the same Wi-Fi; the address is shown under the switch.
+
+### The web page looks out of date, or empty boxes appear
+
+It reloads itself after an app update; if it was opened before the update, reload it once.
+
+### I forgot the login
+
+On the phone: *Network and login*, enter a user name and leave the password empty to reset to `admin` / `admin`. Or over
+USB on the PC: `tools\Set-Camera-Login.cmd`.
+
+### Format SD did not open the right settings page
+
+Open *Settings > System > Storage* yourself, tap the SD card and choose *Format SD card*. Recording stays on the phone's
+storage until you return to the app.
+
+### The install fails with a dependency or framework error
+
+Add all three files from the zip's `Dependencies` folder together with the app package: `Microsoft.NET.Native.Framework.1.7.appx`,
+`Microsoft.NET.Native.Runtime.1.7.appx` and `Microsoft.VCLibs.ARM.14.00.appx` (see [[Installation]]). Also check the
+phone is in Developer mode and the package version is newer than the installed one.
+
+### The app doesn't open after the phone restarted
+
+Rarely, Windows 10 Mobile loses an app's registration. Install the same package again through Device Portal
+([[Installation]]): settings and recordings are kept.
+
+### Something else
+
+The log is at `http://PHONE-IP:5001/log` (switch on *Log and stats pages*), or under *Details and log* on the phone;
+`/stats` shows graphs of the last 12 hours. It notes every file started and finished,
+dropped frames, storage decisions, impacts and errors.
