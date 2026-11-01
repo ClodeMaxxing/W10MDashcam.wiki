@@ -29,7 +29,9 @@ A saved clip is never deleted by loop recording. It lives in the `Saved` folder 
 | **Keep** in the web page's list | That one recording |
 
 A chime and **CLIP SAVED ✓** confirm a save; the web page tags saved clips with the reason (`button`, `impact 2.4 g`,
-`kept from the list`...). **Unlock** gives a saved clip back to loop recording.
+`kept from the list`...). **Unlock** gives a saved clip back to loop recording. From the web page, Unlock and deleting
+saved clips only work with *Delete saved clips from the web page* switched on (*Network and login* on the phone, off by
+default); Keep always works.
 
 *Save clip also keeps the next file* (*Recording options*) decides whether a button press keeps the following file
 too. If Windows is still holding a just-finished file (for example the media indexer), the clip shows as `saving`

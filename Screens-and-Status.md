@@ -46,7 +46,7 @@ problem, with *Resume recording*) and orange *POWER LOST* (the countdown before 
 | **Video** | Resolution and frame rate, bitrate, high bandwidth (above 24 Mbps), keyframe interval, microphone |
 | **Camera** | Automatic focus, exposure and white balance, or each one by hand; *Focus once and lock*; flashlight |
 | **Power** | Black screen while the camera runs; power-saving camera features (stabilization off, focus held once settled) |
-| **Network and login** | *Web page* and *Log and stats pages* switches with their addresses, the live-view address, *Live stream when the app opens*, RTP over UDP, snapshots, the login |
+| **Network and login** | *Web page*, *Log and stats pages* and *Delete saved clips from the web page* switches with the page addresses, the live-view address, *Live stream when the app opens*, RTP over UDP, snapshots, the login |
 | **Details and log** | Technical status and the app's log |
 
 ## The black screen

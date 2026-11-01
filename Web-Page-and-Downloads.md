@@ -26,6 +26,22 @@ Tags under a name: `recording` (being written now: it can be played and download
 **Delete all...** deletes every loop recording, and the saved clips too with *saved clips too* ticked; type `DELETE`
 to confirm.
 
+**Saved clips are protected by default.** Deleting a saved clip, **Unlock**, *Delete all* with *saved clips too*, and
+changing the saved clips' space or *Replace the oldest saved clips when full* are refused from the web page (and over
+`/config`) until you switch on **Delete saved clips from the web page** under *Network and login* on the phone (off by
+default, needs the web page on). The page then shows the phone's reason. Loop recordings can always be deleted, and
+**Keep** always works.
+
+A download or a recording playing in the browser that takes nothing for 30 seconds (paused, or a dead connection) is
+cut off by the phone; start it again if needed.
+
+## Changing the login
+
+*Network and login* on the web page: *Current password*, *User name*, *New password*, *Repeat password*, then
+**Change login**. The current password is needed since 0.8, and a new password needs 8-64 characters. The browser asks
+you to sign in again afterwards. On the phone (*Network and login*) the current password is not needed, so a forgotten
+login can be replaced there.
+
 The list only shows the current place. Recordings left in another place (for example after switching from phone
 storage to the SD card) are still there: switch back to see them.
 
@@ -47,7 +63,8 @@ With **Log and stats pages** on (phone, or *Network and login* on the web page):
 - `http://PHONE-IP:5001/log`: the app's log (every file started and finished, storage decisions, impacts, errors).
 - `http://PHONE-IP:5001/stats`: graphs of the last 12 hours, sampled every 30 seconds by the app itself: frame rate,
   bitrate, write speed, dropped frames, free storage, speed, battery, power, CPU, memory, Wi-Fi and states (recording,
-  live view, charging, heat). It reloads every minute; hover a graph for the values. The history starts when the app opens.
+  live view, charging, heat). It reloads every minute; hover a graph for the values. The history starts when the app
+  opens; samples are only taken while the log and stats pages are switched on.
 
 ## Using it from scripts
 

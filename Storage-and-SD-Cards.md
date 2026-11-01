@@ -57,6 +57,9 @@ card lasts much longer. The Lumia 950 takes microSDXC cards (in theory up to 2 T
 clips too** (web page) the saved clips as well. The phone asks first; the web page asks you to type `DELETE`. The file
 being recorded ends first and recording carries on in a new file. Only the app's own files are deleted.
 
+On the web page, *saved clips too* (and the saved-clip space settings) only work with *Delete saved clips from the web
+page* switched on (*Network and login* on the phone, off by default); otherwise the page says so and deletes nothing.
+
 ## Formatting the SD card
 
 Apps can't format a card on Windows 10 Mobile. **Format SD...** (phone, *Storage*) does the next best thing:

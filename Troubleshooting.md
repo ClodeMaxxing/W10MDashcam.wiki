@@ -79,6 +79,42 @@ Expected since 0.7.7: `http://127.0.0.1:8020/...` needs the same login as Wi-Fi,
 PC the phone is plugged into can reach the USB port. Changes also need the header `X-Requested-With: W10MDashcam` and
 `127.0.0.1` or `localhost` as the address; the web page and the tools send both. See [[Settings Reference]].
 
+### Can't delete a saved clip from the web page
+
+Since 0.8 saved clips are protected from the network by default: deleting a saved clip, **Unlock**, *Delete all* with
+*saved clips too*, and changing the saved clips' space are refused, and the page shows why. Switch on **Delete saved
+clips from the web page** under *Network and login* on the phone, or delete them on the phone. Loop recordings can
+always be deleted from the page.
+
+### The web page won't change the login
+
+Since 0.8 the web page needs the *Current password* as well, and a new password needs 8-64 characters. A shorter
+password set before 0.8 keeps working until you change it. Forgot the current one? See *I forgot the login* above.
+
+### "Too many wrong logins - try again in 30 seconds"
+
+5 wrong logins from one address within a minute lock that address out for 30 seconds (the live view gets 401 in that
+time, even with the right login). Wait 30 seconds and sign in with the right login.
+
+### VLC/NVR disconnects after 30 s without playing
+
+A live-view connection that has not started playing is closed when it sends no complete request for 30 seconds, so it
+doesn't hold one of the 8 places. Connect again and start playing; a playing stream is not affected.
+
+### The web page says "Busy, try again"
+
+More than 16 connections to port 5001 at once. Close other tabs or tools polling the phone.
+
+### A download or a paused recording stops
+
+The phone cuts off a download or playback that takes nothing for 30 seconds, so a paused player does not hold the
+file. Start it again.
+
+### /status has no GPS position
+
+Since 0.8 `/status` leaves out latitude, longitude, accuracy and heading (speed and fix stay): it is for monitoring
+tools. The web page (`/camera/state`) still has the position.
+
 ### Format SD did not open the right settings page
 
 Open *Settings > System > Storage* yourself, tap the SD card and choose *Format SD card*. Recording stays on the phone's

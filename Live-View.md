@@ -19,3 +19,7 @@ costs almost nothing extra.
 - Bitrates above 24 Mbps (*High bandwidth*) need 5 GHz Wi-Fi or the USB cable.
 - The status shows the number of viewers and, while someone watches, the latency inside the phone (about 110 ms at 4K).
 - With live view off, the stream address answers "service unavailable" and viewers are disconnected.
+- The RTSP ports take 8 connections at once, the last one only from the PC over USB. A connection that has not
+  started playing is closed when it sends no complete request for 30 seconds.
+- After 5 wrong logins from one address within a minute, that address is refused for 30 seconds. The phone renews the
+  login challenge every 5 minutes; VLC and NVRs take the new one by themselves.

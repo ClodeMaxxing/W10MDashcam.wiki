@@ -31,10 +31,11 @@ show that setting (some can still be sent as a field, see below). Settings are k
 | Power | *Power-saving camera features* | same | on / off; off shows *Stabilization off (fixed mount)* and *Hold focus once it has settled* | on (both) |
 | Network and login | *Web page (settings and recordings)* | phone only | on / off | off |
 | Network and login | *Log and stats pages* | same | on / off (needs the web page on) | off |
+| Network and login | *Delete saved clips from the web page* | phone only | on / off (needs the web page on). Off: nothing over the network can delete, unlock or replace saved clips or change their space (`savedlimit`, `replacesaved`), even with the login; loop recordings can still be deleted | off |
 | Network and login | *Live stream when the app opens* | phone only | on / off | off |
 | Network and login | *Allow RTP over UDP* | phone only | on / off | off |
 | Network and login | *Snapshots at /snapshot.jpg* | phone only | on / off | off |
-| Network and login | Login: *User name*, *New password*, **Save login** | *User name*, *New password*, *Repeat password*, **Change login** | an empty password resets to admin / admin | admin / admin |
+| Network and login | Login: *User name*, *New password*, **Save login** | *User name*, *New password*, *Repeat password*, **Change login** | a new password needs at least 8 characters (one set before 0.8 keeps working); the web page also asks for the *Current password*; an empty password (phone) resets to admin / admin | admin / admin |
 
 Buttons rather than settings: **Start/Stop recording**, **Start/Stop streaming** (web page: **Start/Stop live view**),
 **SAVE CLIP**, **Show camera picture (60 s)**, **Focus once and lock**, **Delete all...**, **Format SD...** (phone only).
@@ -52,7 +53,7 @@ program or web page on the PC the phone is plugged into can reach the USB port),
   current values.
 
 ```
-curl --digest -u admin:PASSWORD -H "X-Requested-With: W10MDashcam" -d "storage=auto&savedlimit=auto" http://PHONE-IP:5001/camera/set
+curl --digest -u admin:PASSWORD -H "X-Requested-With: W10MDashcam" -d "storage=auto&keepnext=on" http://PHONE-IP:5001/camera/set
 ```
 
 Every change (POST) also needs the phone's address as `Host`: `127.0.0.1` or `localhost` over USB, an IP address over
@@ -68,8 +69,8 @@ Wi-Fi (not a host name). curl and the tools send that by themselves when you use
 | `segment` | 1-30 | Minutes per file |
 | `location` | `auto`, `phone`, `sd`, `custom` | Where recordings go (`custom`: a folder chosen on the phone first) |
 | `storage` | `auto`, GB, `all` | Space for loop recording |
-| `savedlimit` | `auto`, GB, `none` | Space for saved clips |
-| `replacesaved` | `on` / `off` | Replace the oldest saved clips when their space is full |
+| `savedlimit` | `auto`, GB, `none` | Space for saved clips (only with *Delete saved clips from the web page* on) |
+| `replacesaved` | `on` / `off` | Replace the oldest saved clips when their space is full (only with *Delete saved clips from the web page* on) |
 | `saveclip` | `1` | Save the clip now |
 | `keepnext` | `on` / `off` | Save clip also keeps the next file |
 | `impact` | `off`, `low`, `medium`, `high` | Crash detection |
@@ -101,7 +102,7 @@ Fields marked *USB only* are accepted over the cable (`/config`); on the phone t
 | `engine` | `normal` (leave safe mode) |
 | `torch` | `on` / `off` (flashlight, only while the camera runs) |
 | `udp`, `snapshot` | `on` / `off` - USB only |
-| `user`, `password` | Change the login (an empty password resets it to admin / admin) |
+| `user`, `password` | Change the login (a new password needs at least 8 characters; an empty password resets it to admin / admin). On the web page (`/camera/set`) also `current`, the current password |
 
 ### HTTP endpoints
 
@@ -109,16 +110,16 @@ Fields marked *USB only* are accepted over the cable (`/config`); on the phone t
 |---|---|
 | `GET /camera` | The web page |
 | `GET /camera/state` | Everything the page shows, as JSON (`recording` holds place, limits, footage estimate, `halted`, `incident`...) |
-| `GET /status` | Health JSON (fps, bitrate, battery, memory, Wi-Fi...) |
+| `GET /status` | Health JSON (fps, bitrate, battery, memory, Wi-Fi...; GPS speed and fix, but not the position since 0.8: use `/camera/state` for that) |
 | `GET /` or `/log` | The app's log (with the log and stats pages on) |
 | `GET /stats` | Graphs of the last 12 hours |
 | `GET /recordings` | The recordings list as JSON |
 | `GET /recordings/file?name=N[&saved=1][&dl=1]` | A recording (byte ranges supported; `dl=1` downloads) |
 | `GET /recordings/srt?name=N[&saved=1]` | Its captions as `.srt` |
 | `POST /recordings/save` | Save the clip |
-| `POST /recordings/lock`, `/recordings/unlock` | `name=N`: Keep / Unlock |
-| `POST /recordings/delete` | `name=N&saved=0|1` |
-| `POST /recordings/deleteall` | `confirm=DELETE`, plus `saved=1` to include saved clips |
+| `POST /recordings/lock`, `/recordings/unlock` | `name=N`: Keep / Unlock (Unlock only with *Delete saved clips from the web page* on) |
+| `POST /recordings/delete` | `name=N&saved=0|1` (`saved=1` only with *Delete saved clips from the web page* on) |
+| `POST /recordings/deleteall` | `confirm=DELETE`, plus `saved=1` to include saved clips (only with *Delete saved clips from the web page* on) |
 
 Every request needs the login. POST requests also need the `X-Requested-With: W10MDashcam` header and the phone's
 address as `Host`, over USB too.
@@ -130,3 +131,10 @@ address as `Host`, over USB too.
 | 5001 | Web page, API and log (Wi-Fi) |
 | 8554 | Live view (RTSP, Wi-Fi) |
 | 8020 | Everything over the USB cable |
+
+Port 5001 answers at most 16 connections at once; more get `503` "Busy, try again". A request has to arrive complete
+within 10 seconds (a body over 64 KB is refused), and a reply or download the client takes nothing of for 30 seconds
+is cut off. The RTSP ports (8554, 8020) take 8 connections, the last one only from the PC over USB; a connection that
+has not started playing is closed when it sends no complete request for 30 seconds. After 5 wrong logins from one
+address within a minute, that address is refused for 30 seconds (`429 Too Many Requests` on the web page, 401 on
+RTSP).

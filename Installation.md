@@ -22,7 +22,7 @@ Open the **[latest release](https://github.com/ClodeMaxxing/W10MDashcam/releases
 
 | File | What it is |
 |---|---|
-| `W10MDashcam_<version>.0_ARM.appx` | The app (the package version has four parts, for example `0.7.7.0`) |
+| `W10MDashcam_<version>.0_ARM.appx` | The app (the package version has four parts, for example `0.8.0.0`) |
 | `Dependencies\Microsoft.NET.Native.Framework.1.7.appx` | Required: .NET Native framework 1.7 (ARM) |
 | `Dependencies\Microsoft.NET.Native.Runtime.1.7.appx` | Required: .NET Native runtime 1.7 (ARM) |
 | `Dependencies\Microsoft.VCLibs.ARM.14.00.appx` | Required: Visual C++ runtime 14.00 (ARM), for the native encoder sink |
@@ -56,7 +56,8 @@ in a command prompt) should show the same value as its line for the zip.
 - **The app only records at first.** The web page, the log and stats pages and the live view are off. To watch and
   download recordings from another device, switch on **Web page** under *Network and login* on the phone.
 - **Change the login.** A fresh install uses `admin` / `admin` for the web page and live view, and shows a warning until
-  you change it: *Network and login* on the phone or on the web page. The login is needed over the USB cable too.
+  you change it: *Network and login* on the phone or on the web page (the web page also asks for the current
+  password). A new password needs at least 8 characters. The login is needed over the USB cable too.
 - **Choose where recordings go** under *Storage* (Automatic is the default: the SD card if there is one).
 - Give the phone a **fixed IP address** in your router (a DHCP reservation), so the web page is always at the same address.
 
