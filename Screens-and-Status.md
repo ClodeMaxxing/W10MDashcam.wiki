@@ -64,3 +64,20 @@ stop the preview (this also starts a new recording file). A recording problem li
   battery.
 - **Safe mode** (`SAFE` on the resolution pill): after a crash or two camera stalls the app uses a slower recording
   engine, limited to 1080p. **Return to normal mode** on the phone or on the web page, or reopen the app.
+
+## Preview and black screen: one rule set
+
+The same rules run in W10MSecurityCam, W10MDashcam and W10MWebCam (`MainPage.Display.cs`, kept in step by Sync-Core):
+
+| Switch | Where | Default | What it does |
+|---|---|---|---|
+| **Preview on the phone** | Camera | Off | The picture while stopped, and while streaming unless the screen is blacked out. |
+| **Black screen while streaming** | Power | On | Black overlay, brightness 0, and the preview stopped. Tap the black screen to read the status for 15 s. |
+| **Keep the preview running behind the black screen** | Power | Off | The preview stays alive under the overlay, so a tap shows the picture at once. Costs CPU and heat (about twice the app's CPU); heat protection switches it off until charging resumes. |
+
+**Adjusting** (switching *Automatic* off, moving a slider, *Focus once*, *Show camera picture (60 s)*, or a tap on the dark
+preview area) lifts the black screen and shows the picture until 60 s after the last touch. The preview can only start or
+stop while no recording runs, so while streaming each change costs one stream restart (automatic ones at most once a
+minute, button presses always). A preview that disagrees with the black screen is fixed with one restart within a second,
+so the screen is never black with the preview still running unless the override above says so. The manual focus,
+exposure and white balance sliders are always on screen, greyed while automatic.
