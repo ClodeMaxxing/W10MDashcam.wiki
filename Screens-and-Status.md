@@ -21,7 +21,7 @@ hover/tap them (web page).
 | fps / Mbps | The camera's frame rate and bitrate right now |
 | BATTERY | Charge and state; red when it is falling |
 | WI-FI | Signal bars |
-| TEMP | `Healthy`, or `Unstable` when charging pauses on a good charger (the phone is hot) |
+| TEMP | `Healthy`; `Paused` (amber) when charging pauses on a good charger, `Hot` (red) after 20 s of it, `Protect` while heat protection is on |
 | CPU PHONE / CPU APP | Processor use of the whole phone and of the app |
 | MEMORY | The app's memory use |
 | SPEED | GPS speed; `N/A` without a fix, `GPS off` when switched off |
@@ -63,4 +63,4 @@ stop the preview (this also starts a new recording file). A recording problem li
   Often the real cause is a charger that can't keep up (a PC USB port, a small car adapter), which drains and heats the
   battery.
 - **Safe mode** (`SAFE` on the resolution pill): after a crash or two camera stalls the app uses a slower recording
-  engine, limited to 1080p. *Video > Return to normal mode* on the web page, or reopen the app.
+  engine, limited to 1080p. **Return to normal mode** on the phone or on the web page, or reopen the app.

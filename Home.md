@@ -6,6 +6,13 @@ time, GPS speed and position, and lets you watch and download recordings from yo
 
 ![The web page: status, notices and the recording card](images/web-status.png)
 
+**New in 0.9** (feature parity with W10MSecurityCam and W10MWebCam): the battery tile turns red the moment the battery
+drains on a "Charging" phone (a PC USB port or a small car adapter), not 20 minutes later; a three-level Temp badge; a
+chime and vibration for heat protection; the page, `/status`, the log and the stats are readable without the login
+(changes and the recordings themselves need it); the addresses follow network changes; a Return to normal mode button
+on the phone. Recording, crash detection and GPS are unchanged. Details in the
+[changelog](https://github.com/ClodeMaxxing/W10MDashcam/blob/main/CHANGELOG.md).
+
 ## What it does
 
 | | |

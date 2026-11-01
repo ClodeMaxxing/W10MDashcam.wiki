@@ -24,7 +24,7 @@ other files. Insert or empty an SD card; Automatic uses it straight away. See [[
 4K recording draws several watts. A weak car adapter, a long thin cable or a PC USB port can't keep up: the POWER tile
 shows a minus sign. Use a stronger adapter (2 A or more), or lower the resolution or bitrate.
 
-### TEMP says Unstable / heat protection keeps switching on
+### TEMP says Hot / heat protection keeps switching on
 
 Windows pauses charging when the battery is hot, and the app takes that as heat. On a desk this usually means the power
 source is too weak: a PC USB port can't supply enough current, so the phone drains its battery while "charging" and

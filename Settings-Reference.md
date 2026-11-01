@@ -42,7 +42,7 @@ Buttons rather than settings: **Start/Stop recording**, **Start/Stop streaming**
 
 ## Fields and endpoints
 
-Every setting on the screens can also be sent as a form field. Everything needs the login, over the USB cable too (any
+Every setting on the screens can also be sent as a form field. Reading is open (view only); changes need the login, over the USB cable too (any
 program or web page on the PC the phone is plugged into can reach the USB port), and *Web page* must be on.
 
 - **From the web page's address**: `POST http://PHONE-IP:5001/camera/set` with the header
@@ -121,7 +121,7 @@ Fields marked *USB only* are accepted over the cable (`/config`); on the phone t
 | `POST /recordings/delete` | `name=N&saved=0|1` (`saved=1` only with *Delete saved clips from the web page* on) |
 | `POST /recordings/deleteall` | `confirm=DELETE`, plus `saved=1` to include saved clips (only with *Delete saved clips from the web page* on) |
 
-Every request needs the login. POST requests also need the `X-Requested-With: W10MDashcam` header and the phone's
+Reading needs no login; every POST, the snapshot and the recording files do. POST requests also need the `X-Requested-With: W10MDashcam` header and the phone's
 address as `Host`, over USB too.
 
 ### Ports

@@ -68,4 +68,4 @@ With **Log and stats pages** on (phone, or *Network and login* on the web page):
 
 ## Using it from scripts
 
-Everything on the page is plain HTTP with Digest login, over Wi-Fi and USB; see [[Settings Reference]].
+Everything on the page is plain HTTP; reading needs no login (view only), changes and the recordings themselves need the Digest login, over Wi-Fi and USB; see [[Settings Reference]].
