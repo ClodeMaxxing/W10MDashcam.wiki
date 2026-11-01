@@ -25,20 +25,23 @@ show that setting (some can still be sent as a field, see below). Settings are k
 | Video | *Keyframe every* | phone only | 0.5, 1, 2, 3, 4 s | 2 s |
 | Video | *Microphone audio (AAC)* | phone only | on / off | off |
 | Camera | *Automatic focus, exposure and white balance* | same | on / off | on |
-| Camera | *Focus*, *Exposure*, *White balance* (each Auto / Manual with a slider) | same | Auto, or by hand (focus 0-100, white balance 2000-8000 K) | Auto |
-| Camera | *Flashlight* | *Flashlight* (On) | on / off, only while the camera runs | off |
-| Power | *Black screen while streaming* | a button: *Black out the phone screen* / *Phone screen is black - wake it* | on / off | on |
-| Power | *Power-saving camera features* | same | on / off; off shows *Stabilization off (fixed mount)* and *Hold focus once it has settled* | on (both) |
+| Camera | *Image stabilization* | same | on / off (off saves processing and heat on a fixed mount; restarts the camera once) | on |
+| Camera | *Focus once and lock* (an on/off row) | same | off: a press focuses once and locks there; on: a press releases to continuous autofocus | off |
+| Camera | *Focus*, *Exposure*, *White balance* tiles (each Auto / Manual with a slider) | same | Auto, or by hand (focus 0-100, white balance 2000-8000 K) | Auto |
+| Streaming | *Live stream when the app opens* | same | on / off | off |
+| Power | *Heat protection* | same | on / off (off asks first; off and hot, a *HOT, no protection* warning only) | on |
+| Power | *Preview on always* | same | on / off (the preview runs behind the screensaver; costs CPU and heat) | off |
 | Network and login | *Web page (settings and recordings)* | phone only | on / off | off |
 | Network and login | *Log and stats pages* | same | on / off (needs the web page on) | off |
 | Network and login | *Delete saved clips from the web page* | phone only | on / off (needs the web page on). Off: nothing over the network can delete, unlock or replace saved clips or change their space (`savedlimit`, `replacesaved`), even with the login; loop recordings can still be deleted | off |
-| Network and login | *Live stream when the app opens* | phone only | on / off | off |
 | Network and login | *Allow RTP over UDP* | phone only | on / off | off |
 | Network and login | *Snapshots at /snapshot.jpg* | phone only | on / off | off |
 | Network and login | Login: *User name*, *New password*, **Save login** | *User name*, *New password*, *Repeat password*, **Change login** | a new password needs at least 8 characters (one set before 0.8 keeps working); the web page also asks for the *Current password*; an empty password (phone) resets to admin / admin | admin / admin |
 
-Buttons rather than settings: **Start/Stop recording**, **Start/Stop streaming** (web page: **Start/Stop live view**),
-**SAVE CLIP**, **Show camera picture (60 s)**, **Focus once and lock**, **Delete all...**, **Format SD...** (phone only).
+Buttons rather than settings: the **recording button** at the top of the status card (START RECORDING / RECORDING), the
+**Live view (RTSP)** bar in the Streaming drawer, **SAVE CLIP**, the **Preview**, **Screensaver** (on by default, the
+former *Black screen*) and **Flashlight** bars (the flashlight works whenever the camera is open, 30 s at a time),
+**Delete all...**, **Format SD...** (phone only).
 
 ## Fields and endpoints
 
@@ -96,11 +99,14 @@ Fields marked *USB only* are accepted over the cable (`/config`); on the phone t
 | `focus` | `auto`, `manual`, `once`, or 0-100 |
 | `exposure` | `auto`, `manual`, or milliseconds |
 | `wb` | `auto`, `manual`, or kelvin |
-| `powersave`, `savepower`, `saveois`, `savefocus` | `on` / `off` |
-| `live`, `liveonopen` | `on` / `off` (live view now / when the app opens) |
+| `powersave`, `preview`, `keeppreview` | `on` / `off` (the screensaver, the Preview bar, Preview on always) |
+| `heatprotect` | `on` / `off` (heat protection; off is applied without the confirmation the phone shows) |
+| `saveois` | `on` / `off` (stabilization off; `savepower` and `savefocus` are still accepted) |
+| `keyframe` | 0.5, 1, 2, 3, 4 (seconds) |
+| `live`, `liveonopen` (also `autostart`) | `on` / `off` (live view now / when the app opens) |
 | `stream` | `start`, `stop`, `restart` |
 | `engine` | `normal` (leave safe mode) |
-| `torch` | `on` / `off` (flashlight, only while the camera runs) |
+| `torch` | `on` / `off` (flashlight, whenever the camera is open) |
 | `udp`, `snapshot` | `on` / `off` - USB only |
 | `user`, `password` | Change the login (a new password needs at least 8 characters; an empty password resets it to admin / admin). Also `current`, the current password: on the web page (`/camera/set`) since 0.8, on `/config` since 0.8.1 (`tools\set-camera-config.ps1` adds it from the login it signs in with) |
 

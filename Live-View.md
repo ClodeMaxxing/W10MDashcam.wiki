@@ -1,16 +1,20 @@
 # Live View
 
 Off by default. Recording does not need it, but the camera can also be watched live over Wi-Fi or USB, inherited from W10MSecurityCam.
-Start it with **Start streaming** (phone) or *Video > Start live view* (web page); *Live stream when the app opens*
-(*Network and login*) starts it with the app. Recording and live view share one camera and one encoder, so watching
-costs almost nothing extra.
+Everything about it sits in the **Streaming** drawer (under Camera, closed by default; its head shows the live state):
+the live view's FPS / MBPS / VIEWERS tiles, the **Live view (RTSP)** bar button that starts and stops it (*ON · 1 VIEWER*
+while someone watches), the **RTSP LIVE VIEW** and **WEB UI** groups with a Wi-Fi and a USB row each and the full
+address (the RTSP rows read *live view off* until it is on; USB is green once a PC has connected over the cable, amber
+*cable?* on external power before that, grey *no USB*), and *Live stream when the app opens*, which starts it with the
+app. Recording and live view share one camera and one encoder, so watching costs almost nothing extra.
 
 | Where | Address |
 |---|---|
 | Wi-Fi | `rtsp://USER:PASSWORD@PHONE-IP:8554/live` |
 | USB (on the PC the phone is plugged into) | `rtsp://USER:PASSWORD@127.0.0.1:8020/live` (the login is needed here too) |
 
-*Video > Stream addresses* on the web page shows them with your phone's address filled in.
+The Streaming drawer and **Viewer setup** show them with your phone's address filled in, with notes for an NVR, VLC, OBS
+and ffplay.
 
 - **VLC:** *Media > Open Network Stream*, paste the address.
 - **ffplay:** `ffplay -rtsp_transport tcp rtsp://USER:PASSWORD@PHONE-IP:8554/live`

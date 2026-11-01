@@ -23,7 +23,7 @@ What the app does instead:
 | **Power loss is seen through the charger only** | If the car keeps its USB socket powered with the engine off, the phone never sees the power go and keeps recording: stop it yourself. |
 | **No formatting from the app** | Apps can't format an SD card. *Format SD...* opens the phone's Storage settings instead, and it can't be started from the web page (see [[Storage and SD Cards]]). |
 | **Phone storage not visible over USB** | Recordings in the app's own storage can't be copied with File Explorer: use the web page, or record to the SD card (see [[Web Page and Downloads]]). |
-| **Aiming restarts the camera** | *Show camera picture* restarts the camera briefly to start and stop the preview, which also starts a new file. |
+| **Aiming restarts the camera** | *Preview* restarts the camera briefly to start and stop the preview, which also starts a new file. |
 | **Plain HTTP with Digest login** | The web page, recordings and live view are not encrypted; the login itself is protected by Digest authentication. Use them on a network you trust. The login is needed over the USB cable too. |
 | **Wi-Fi bandwidth** | Live view above 24 Mbps (*High bandwidth*) needs 5 GHz Wi-Fi or the USB cable. Downloading big files over Wi-Fi while recording adds load. |
 | **Tested only on the Lumia 950** | Windows 10 Mobile 1709, build 10.0.15254.603. Other phones, the Lumia 950 XL included, are untested (see [[Home]]). |

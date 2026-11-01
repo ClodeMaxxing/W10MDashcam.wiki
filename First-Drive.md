@@ -4,7 +4,7 @@
 
 - Mount the phone **sideways (landscape)**, camera facing the road, as high and central as you can without blocking
   your view. Clean the glass where the lens looks through.
-- To aim it, tap **Show camera picture (60 s)**, right under *Start recording / Start streaming*: the picture shows
+- To aim it, tap the **Preview** bar under the status card: the picture shows
   until 60 seconds after your last touch, then the screen goes black again by itself.
 - Keep it **plugged in**. 4K recording uses several watts: a weak car adapter (or a PC USB port) can't keep up and the
   battery falls even while "charging". Use a good 12 V adapter (2 A or more). The **POWER** tile shows the real balance:
