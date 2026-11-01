@@ -102,7 +102,7 @@ Fields marked *USB only* are accepted over the cable (`/config`); on the phone t
 | `engine` | `normal` (leave safe mode) |
 | `torch` | `on` / `off` (flashlight, only while the camera runs) |
 | `udp`, `snapshot` | `on` / `off` - USB only |
-| `user`, `password` | Change the login (a new password needs at least 8 characters; an empty password resets it to admin / admin). On the web page (`/camera/set`) also `current`, the current password |
+| `user`, `password` | Change the login (a new password needs at least 8 characters; an empty password resets it to admin / admin). Also `current`, the current password: on the web page (`/camera/set`) since 0.8, on `/config` since 0.8.1 (`tools\set-camera-config.ps1` adds it from the login it signs in with) |
 
 ### HTTP endpoints
 
