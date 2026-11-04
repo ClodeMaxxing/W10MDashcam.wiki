@@ -6,6 +6,10 @@ time, GPS speed and position, and lets you watch and download recordings from yo
 
 ![The web page: status, notices and the recording card](images/web-status.png)
 
+**New in 0.9.6**: fixes for blurred recordings after *Focus once* (repaired by itself when the app opens), the Heat
+protection switch now ends a running protection at once, and the phone no longer stays at 1080p after the slower
+recording engine. See the [release notes](https://github.com/ClodeMaxxing/W10MDashcam/releases/tag/v0.9.6).
+
 **New in 0.9** (feature parity with W10MSecurityCam and W10MWebCam): the battery tile turns red the moment the battery
 drains on a "Charging" phone (a PC USB port or a small car adapter), not 20 minutes later; a three-level Temp badge; a
 chime and vibration for heat protection; the page, `/status`, the log and the stats are readable without the login

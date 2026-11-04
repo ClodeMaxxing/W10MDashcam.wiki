@@ -29,7 +29,7 @@ show that setting (some can still be sent as a field, see below). Settings are k
 | Camera | *Focus once and lock* (an on/off row) | same | off: a press focuses once and locks there; on: a press releases to continuous autofocus | off |
 | Camera | *Focus*, *Exposure*, *White balance* tiles (each Auto / Manual with a slider) | same | Auto, or by hand (focus 0-100, white balance 2000-8000 K) | Auto |
 | Streaming | *Live stream when the app opens* | same | on / off | off |
-| Power | *Heat protection* | same | on / off (off asks first; off and hot, a *HOT, no protection* warning only) | on |
+| Power | *Heat protection* | same | on / off (off asks first and ends a running protection at once; off and hot, a *HOT, no protection* warning only) | on |
 | Power | *Preview on always* | same | on / off (the preview runs behind the screensaver; costs CPU and heat) | off |
 | Network and login | *Web page (settings and recordings)* | phone only | on / off | off |
 | Network and login | *Log and stats pages* | same | on / off (needs the web page on) | off |

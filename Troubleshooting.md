@@ -24,6 +24,19 @@ other files. Insert or empty an SD card; Automatic uses it straight away. See [[
 4K recording draws several watts. A weak car adapter, a long thin cable or a PC USB port can't keep up: the POWER tile
 shows a minus sign. Use a stronger adapter (2 A or more), or lower the resolution or bitrate.
 
+### Recordings are blurred (sharp for a second, then soft)
+
+The focus was locked at the lens's nearest point: lights in the picture look like big round discs. Before 0.9.6,
+*Focus once* could lock there because the Lumia 950 sometimes reports that position after a good autofocus. 0.9.6
+switches such a saved focus back to automatic when the app opens, and Focus once no longer locks there. If it still
+happens, set Focus to **A** under *Camera* (the status shows `focus ... (Continuous)` when it is right).
+
+### The phone stays at 1080p
+
+Heat protection is on (red `HEAT PROTECTION`; switching it off under Power gives you your settings back at once), or
+the slower recording engine is running (`SAFE`, limited to 1080p). Before 0.9.6 that engine's 1080p limit could be
+saved as your own resolution: pick 4K once under *Video*.
+
 ### TEMP says Hot / heat protection keeps switching on
 
 Windows pauses charging when the battery is hot, and the app takes that as heat. On a desk this usually means the power

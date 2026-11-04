@@ -83,6 +83,7 @@ Three full-width bar buttons with a short edge light that is green while on, and
   adapter), which drains and heats the battery. The **Heat protection** switch under Power (on by default) turns the
   intervention off: the app asks first, and a hot phone then gets a distinct **HOT, no protection** warning (badge,
   Power alert, web page, log, chime) and nothing else.
+  Switching it off while protection is running puts your own settings back at once (one stream restart).
 - **Safe mode** (`SAFE` on the format pill): after a crash or two camera stalls the app uses a slower recording engine,
   limited to 1080p. **Return to normal mode** on the phone or on the web page, or reopen the app.
 
